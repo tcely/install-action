@@ -64,7 +64,7 @@ download_and_checksum() {
     checksum=''
   fi
   info "downloading ${url}"
-  retry curl --proto '=https' --tlsv1.2 -fsSL --retry 10 -o tmp "${url}"
+  retry curl --proto '=https' --tlsv1.2 -fsSL --retry 10 --retry-all-errors --speed-time 30 --speed-limit 1000 -o tmp "${url}"
   if [[ -n "${checksum}" ]]; then
     info "verifying sha256 checksum for $(basename -- "${url}")"
     if type -P sha256sum >/dev/null; then
